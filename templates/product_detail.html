@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - ShopHub</title>
+
+    <!-- Bootstrap 5.3.3 & Clean Corporate Typography -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sh-marketplace-bg: #f4f6f9;
+            --sh-surface: #ffffff;
+            --sh-primary-brand: #0f172a;
+            --sh-accent-orange: #f57224; /* High-conversion accent like Daraz */
+            --sh-text-main: #1e293b;
+            --sh-text-muted: #64748b;
+            --sh-border-light: #e2e8f0;
+            --sh-star-yellow: #faca15;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--sh-marketplace-bg);
+            color: var(--sh-text-main);
+            margin: 0;
+            padding: 24px 0 60px;
+        }
+
+        /* Navigation Header Accents */
+        .back-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--sh-text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 24px;
+            transition: color 0.2s ease;
+        }
+
+        .back-nav-link:hover {
+            color: var(--sh-primary-brand);
+        }
+
+        /* Structured Product Grid Sections */
+        .gallery-container {
+            background: var(--sh-surface);
+            border: 1px solid var(--sh-border-light);
+            border-radius: 12px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 24px;
+        }
+
+        .product-image-display {
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            background-color: #ffffff;
+        }
+
+        /* Detail Content Meta Column */
+        .details-container {
+            padding-left: 12px;
+        }
+
+        .product-title-text {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--sh-primary-brand);
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .category-tag-strip {
+            font-size: 0.85rem;
+            color: var(--sh-text-muted);
+            margin-bottom: 16px;
+        }
+
+        .category-tag-strip strong {
+            color: var(--sh-text-main);
+        }
+
+        /* E-Commerce Star Block */
+        .rating-summary-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--sh-border-light);
+        }
+
+        .rating-star-badge {
+            color: var(--sh-star-yellow);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .rating-count-text {
+            font-size: 0.85rem;
+            color: var(--sh-text-muted);
+        }
+
+        /* Marketplace Conversion Block */
+        .price-showcase-box {
+            margin-bottom: 24px;
+        }
+
+        .product-price-value {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--sh-primary-brand);
+            letter-spacing: -0.03em;
+        }
+
+        .stock-indicator {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 12px 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* High-Volume Marketplace CTA */
+        .btn-cart-action {
+            width: 100%;
+            max-width: 340px;
+            height: 52px;
+            background-color: var(--sh-accent-orange);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: background-color 0.15s ease;
+            box-shadow: 0 2px 4px rgba(245, 114, 36, 0.15);
+        }
+
+        .btn-cart-action:hover {
+            background-color: #df5f16;
+            color: #ffffff;
+        }
+
+        .description-paragraph {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--sh-text-main);
+            margin: 28px 0;
+            padding-top: 20px;
+            border-top: 1px solid var(--sh-border-light);
+        }
+
+        /* Reviews Panel & Inputs Grid */
+        .reviews-section-wrapper {
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid var(--sh-border-light);
+        }
+
+        .section-header-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--sh-primary-brand);
+            margin-bottom: 24px;
+        }
+
+        .review-row-item {
+            background: var(--sh-surface);
+            border: 1px solid var(--sh-border-light);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .review-item-stars {
+            color: var(--sh-star-yellow);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .review-item-comment {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--sh-text-main);
+            margin-bottom: 12px;
+        }
+
+        .review-item-user {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--sh-text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Clean Card Input Forms */
+        .form-review-card {
+            background: var(--sh-surface);
+            border: 1px solid var(--sh-border-light);
+            border-radius: 8px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+
+        .form-label-custom {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--sh-text-main);
+            margin-bottom: 6px;
+        }
+
+        .form-control-custom {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: var(--sh-accent-orange);
+            box-shadow: 0 0 0 3px rgba(245, 114, 36, 0.12);
+        }
+
+        .btn-submit-review {
+            height: 44px;
+            padding: 0 24px;
+            background-color: var(--sh-primary-brand);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-submit-review:hover {
+            background-color: #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Navigation back button -->
+    <a href="/" class="back-nav-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Back to Products
+    </a>
+
+    <!-- Main Workspace Info Grid -->
+    <div class="row g-5">
+        
+        <!-- Column 1: Static Image Container -->
+        <div class="col-lg-6">
+            <div class="gallery-container">
+                <img 
+                    src="{{ product.image.url }}" 
+                    class="product-image-display" 
+                    alt="{{ product.name }}">
+            </div>
+        </div>
+
+        <!-- Column 2: Interactive Data Details Column -->
+        <div class="col-lg-6">
+            <div class="details-container">
+                
+                <h1 class="product-title-text">{{ product.name }}</h1>
+                
+                <div class="category-tag-strip">
+                    Category: <strong>{{ product.category }}</strong>
+                </div>
+
+                <div class="rating-summary-row">
+                    <span class="rating-star-badge">★ {{ product.average_rating|default:"0.0" }} / 5</span>
+                    <span class="text-muted">|</span>
+                    <span class="rating-count-text">Verified User Ratings</span>
+                </div>
+
+                <div class="price-showcase-box">
+                    <div class="product-price-value">${{ product.price }}</div>
+                </div>
+
+                <!-- Strategic Availability Badges -->
+                {% if product.stock == 0 %}
+                    <div class="stock-indicator text-danger">
+                        <span class="d-inline-block rounded-circle bg-danger" style="width: 8px; height: 8px;"></span>
+                        Out Of Stock
+                    </div>
+                {% elif product.stock <= 5 %}
+                    <div class="stock-indicator text-warning">
+                        <span class="d-inline-block rounded-circle bg-warning" style="width: 8px; height: 8px;"></span>
+                        Only {{ product.stock }} Left in Stock - Order Soon
+                    </div>
+                {% else %}
+                    <div class="stock-indicator text-success">
+                        <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                        In Stock ({% if product.stock %}{{ product.stock }}{% else %}Available{% endif %})
+                    </div>
+                {% endif %}
+
+                <!-- Main Action Button -->
+                <a href="/cart/add/{{ product.id }}/" class="btn btn-cart-action">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    Add To Cart
+                </a>
+
+                <p class="description-paragraph">
+                    {{ product.description }}
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Structural Reviews Section Container -->
+    <div class="reviews-section-wrapper">
+        <div class="row g-4">
+            
+            <!-- Left Side Review Submission Form -->
+            <div class="col-lg-5">
+                <h3 class="section-header-title">Write A Review</h3>
+                
+                {% if user.is_authenticated %}
+                <div class="form-review-card">
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label-custom">Rating</label>
+                            <select name="rating" class="form-select form-control-custom" required>
+                                <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+                                <option value="3">⭐⭐⭐ (3 - Average)</option>
+                                <option value="2">⭐⭐ (2 - Poor)</option>
+                                <option value="1">⭐ (1 - Terrible)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label-custom">Review Comments</label>
+                            <textarea name="comment" class="form-control form-control-custom" style="height: 120px; resize: none;" placeholder="Share your experience with this product..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit-review">
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="alert alert-light border p-4 text-center">
+                    <p class="text-muted mb-3" style="font-size: 0.9rem;">You must be logged in to review this item.</p>
+                    <a href="/accounts/login/" class="btn btn-sm btn-outline-dark fw-bold px-4">Sign In</a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Side Historical Customer Reviews Feed -->
+            <div class="col-lg-7">
+                <h3 class="section-header-title">Customer Reviews</h3>
+
+                {% if reviews %}
+                    {% for review in reviews %}
+                    <div class="review-row-item">
+                        <div class="review-item-stars">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="review-item-comment">{{ review.comment }}</p>
+                        <div class="review-item-user">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            {{ review.user.username }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-light border text-muted p-4 text-center" style="font-size: 0.95rem;">
+                        No reviews yet for this product. Be the first to share your thoughts!
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
