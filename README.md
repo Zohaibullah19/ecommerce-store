@@ -116,8 +116,8 @@ ecommerce-store/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/Zohaibullah19/ecommerce-store.git
-cd ecommerce-store
+git clone https://github.com/Zohaibullah19/CodeAlfa-Task1-EcommerceStore.git
+cd CodeAlfa-Task1-EcommerceStore
 ```
 
 ### Create Virtual Environment
